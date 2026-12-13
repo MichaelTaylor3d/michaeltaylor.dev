@@ -58,3 +58,9 @@
 2026-12-13T20:33:52.517Z	fail	C:\Users\micha\workspace\sites\michaeltaylor.dev	Qdrant is not available. Run codebase_index first to set up infrastructure.
 2026-12-13T20:41:13.898Z	start	C:\Users\micha\workspace\sites\michaeltaylor.dev	update
 2026-12-13T20:41:15.669Z	fail	C:\Users\micha\workspace\sites\michaeltaylor.dev	Qdrant is not available. Run codebase_index first to set up infrastructure.
+2026-12-13T20:49:23.995Z	start	C:\Users\micha\workspace\sites\michaeltaylor.dev	update
+2026-12-13T20:49:27.124Z	fail	C:\Users\micha\workspace\sites\michaeltaylor.dev	Qdrant is not available. Run codebase_index first to set up infrastructure.
+2026-12-13T21:05:34.574Z	start	C:\Users\micha\workspace\sites\michaeltaylor.dev	update
+2026-12-13T21:05:37.574Z	fail	C:\Users\micha\workspace\sites\michaeltaylor.dev	Qdrant is not available. Run codebase_index first to set up infrastructure.
+2026-12-13T21:13:32.890Z	start	C:\Users\micha\workspace\sites\michaeltaylor.dev	update
+2026-12-13T21:13:34.715Z	fail	C:\Users\micha\workspace\sites\michaeltaylor.dev	Qdrant is not available. Run codebase_index first to set up infrastructure.
