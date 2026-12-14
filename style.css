@@ -178,3 +178,78 @@ footer a{color:var(--muted)}
   section{border:0;padding:24px 0}
 }
 .ls .stack{margin-top:4px;font-size:.85em;opacity:.7}
+
+/* Levels: L1 overview, L2 detail, L3 for engineers. */
+nav a[aria-current="page"]{color:var(--green);background:var(--panel-2)}
+.depth{border-bottom:1px solid var(--line);background:var(--panel);font-size:14px}
+.depth-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:12px;padding-bottom:12px}
+.depth .up{color:var(--green);text-decoration:none;font-weight:700}
+.depth .up .d{color:var(--muted);font-weight:400}
+.depth .blurb{color:var(--muted);font-family:var(--sans)}
+.d{color:var(--dim)}
+.lvl{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:3px;padding:2px 8px;border:1px solid}
+.lvl2{color:var(--green);border-color:rgba(126,226,154,.4);background:rgba(126,226,154,.06)}
+.lvl3{color:var(--cyan);border-color:rgba(121,200,224,.4);background:rgba(121,200,224,.06)}
+section.first{border-top:0;padding-top:52px}
+.more{margin-top:26px;font-weight:600}
+.more a{text-decoration:none}
+.more a .d{font-weight:400}
+.more a:hover{text-decoration:underline}
+
+/* git log --oneline */
+.oneline{list-style:none;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:10px 0}
+.oneline li{display:grid;grid-template-columns:56px auto 1fr;gap:14px;padding:6px 22px;align-items:baseline}
+.oneline time{color:var(--amber);font-weight:700}
+.oneline .role{color:var(--text)}
+.oneline .org{color:var(--muted);font-family:var(--sans);font-size:15px}
+
+/* Product strip (home) */
+.strip{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.strip-i{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.strip-i img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.strip-i .nm{display:block;color:var(--cyan);font-weight:700;padding:10px 14px 0}
+.strip-i .what{display:block;color:var(--muted);font:14px/1.5 var(--sans);padding:2px 14px 12px}
+.strip-i:hover{border-color:var(--green)}
+
+/* Level chooser */
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.lv{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.lv b{color:var(--text);font-size:18px}
+.lv span:not(.lvl):not(.go){color:var(--muted);font:15px/1.6 var(--sans)}
+.lv .lvl{align-self:flex-start}
+.lv .go{color:var(--green);font-weight:700;margin-top:auto}
+.lv:hover{border-color:var(--green)}
+
+/* Projects page banners: thumbnail left, text right */
+.ls li.has-shot{grid-template-columns:240px 1fr;align-items:start}
+.ls li.has-shot .shot{grid-column:1;grid-row:1/span 4;display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.ls li.has-shot .shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top}
+.ls li.has-shot .perm{display:none}
+.ls li.has-shot>h3,.ls li.has-shot>p{grid-column:2}
+.ls li.has-shot .shot:hover{border-color:var(--green)}
+
+/* Engineering page */
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 22px 18px 64px}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:20px;top:18px;color:var(--amber);font-weight:800}
+.steps h3{font-size:16px;margin-bottom:4px}
+.steps p{font:15.5px/1.65 var(--sans);color:var(--muted)}
+.plus{list-style:none;max-width:76ch}
+.plus li{font:16px/1.65 var(--sans);color:var(--muted);padding:6px 0 6px 24px;position:relative}
+.plus li::before{content:"+";content:"+" / "";position:absolute;left:2px;top:6px;color:var(--green);font-family:var(--mono);font-weight:700}
+.plus b{color:var(--text)}
+
+@media (max-width:760px){
+  .strip{grid-template-columns:1fr 1fr}
+  .oneline li{grid-template-columns:48px 1fr;gap:2px 12px}
+  .oneline .org{grid-column:2}
+}
+@media (max-width:640px){
+  .strip{grid-template-columns:1fr}
+  .depth .blurb{flex-basis:100%}
+  .steps li{padding:16px 16px 16px 54px}
+  .steps li::before{left:16px;top:16px}
+  .ls li.has-shot{grid-template-columns:1fr}
+  .ls li.has-shot .shot{grid-row:auto;margin-bottom:12px}
+  .ls li.has-shot>h3,.ls li.has-shot>p{grid-column:1}
+}

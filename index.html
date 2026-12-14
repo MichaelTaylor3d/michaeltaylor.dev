@@ -46,8 +46,8 @@
 <header class="bar">
   <div class="wrap bar-in">
     <a class="brand" href="./"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="user">michael</span><span class="at">@</span>taylor<span class="path">:~</span></a>
-    <nav aria-label="Sections">
-      <a href="#approach">approach</a><a href="#career">career</a><a href="#projects">projects</a><a href="#stack">stack</a><a href="#contact">contact</a><a href="#shell" class="js-only" hidden>shell</a>
+    <nav aria-label="Pages">
+      <a href="./" aria-current="page">overview</a><a href="career.html">career</a><a href="projects.html">projects</a><a href="engineering.html">engineering</a><a href="#contact">contact</a><a href="#shell" class="js-only" hidden>shell</a>
     </nav>
   </div>
 </header>
@@ -65,8 +65,8 @@
     <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> <span class="typed">cat README.md</span></p>
     <div class="out">
       <p class="tagline">Twenty years of production systems. Built AI-first.</p>
-      <p class="lede">I design and build the systems that have to work: federal case platforms, enterprise fintech, decentralized protocols, and GPU infrastructure. Today I build with AI-native development pipelines, backed by the engineering judgment that only two decades of shipping can give you.</p>
-      <p class="ctas"><a class="btn primary" href="#career">git log career</a><a class="btn" href="https://www.linkedin.com/in/michaeltaylordev">LinkedIn</a></p>
+      <p class="lede">I build systems that have to work: federal case platforms, fintech, decentralized protocols, GPU infrastructure. Today I build AI-first, with twenty years of judgment deciding what ships.</p>
+      <p class="ctas"><a class="btn primary" href="#deeper">explore in depth</a><a class="btn" href="https://www.linkedin.com/in/michaeltaylordev">LinkedIn</a></p>
     </div>
 
     <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> <span class="typed">neofetch</span></p>
@@ -94,181 +94,62 @@
   </div>
 </section>
 
+<section id="career" aria-labelledby="career-h">
+  <div class="wrap">
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> git log --oneline career</p>
+    <h2 id="career-h">One thread: correctness is not optional.</h2>
+    <ol class="oneline">
+      <li><time>2026</time> <b class="role">Senior Software Engineer</b> <span class="org">Better Impact</span></li>
+      <li><time>2025</time> <b class="role">CTO</b> <span class="org">Silicon Network: tokenized GPU marketplace on Arbitrum</span></li>
+      <li><time>2025</time> <b class="role">Co-Founder</b> <span class="org">Pantheon Compute: 940+ GPU cloud, $1M+ year one</span></li>
+      <li><time>2018</time> <b class="role">Founder</b> <span class="org">Taylor Digital Services: DIG Protocol, World Bank registry, SSA, ADP</span></li>
+      <li><time>2017</time> <b class="role">Senior Software Engineer</b> <span class="org">Northrop Grumman: React on SSA's 100,000+ case platform</span></li>
+      <li><time>2015</time> <b class="role">Software Engineer</b> <span class="org">Chaos Group: shipped V-Ray for SketchUp</span></li>
+      <li><time>2006</time> <b class="role">Simulation Analyst</b> <span class="org">RTR Technologies: DHS border simulation</span></li>
+    </ol>
+    <p class="more"><a href="career.html">git show --stat career <span class="d">&rarr; full history, what I shipped, stacks</span></a></p>
+  </div>
+</section>
+
 <section id="approach" aria-labelledby="approach-h">
   <div class="wrap">
     <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> cat approach.md</p>
     <h2 id="approach-h">AI writes the code. Experience decides what is worth writing.</h2>
-    <p class="intro">I build software AI-first: development pipelines where AI agents plan, implement, test, and ship, and where architecture, review, and security stay in experienced hands. The tooling is new. The discipline behind it is not.</p>
+    <p class="intro">Agents plan, implement, and test. Architecture, review, and security stay in experienced hands.</p>
     <div class="grid">
       <article class="card md"><h3>AI-native delivery</h3><p>Agentic development loops that take work from specification to tested, reviewed code, cutting delivery cycles without cutting corners.</p></article>
       <article class="card md"><h3>Architecture that lasts</h3><p>Systems designed around their failure modes: clear boundaries, verifiable data, and infrastructure as code from day one.</p></article>
       <article class="card md"><h3>Security as a default</h3><p>Hardening across smart contracts, applications, and cloud, applied from the first commit rather than bolted on before launch.</p></article>
     </div>
-  </div>
-</section>
-
-<section id="career" aria-labelledby="career-h">
-  <div class="wrap">
-    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> git log --graph --decorate career</p>
-    <h2 id="career-h">From homeland security simulation to AI-native engineering.</h2>
-    <p class="intro">Federal agencies, global enterprises, venture-backed startups, and companies I founded. The common thread is systems where correctness is not optional.</p>
-
-    <ol class="log">
-      <li class="commit">
-        <p class="meta"><time>2026 – Present</time> <span class="deco" aria-hidden="true">(HEAD -&gt; main)</span></p>
-        <h3>Senior Software Engineer <span class="org">Better Impact Inc.</span></h3>
-        <p>Senior engineering on volunteer and community management software.</p>
-      </li>
-      <li class="commit">
-        <p class="meta"><time>2025 – 2026</time></p>
-        <h3>Chief Technology Officer <span class="org">Silicon Network · Berkeley, CA</span></h3>
-        <p>Built a tokenized GPU compute marketplace on Arbitrum, where physical NVIDIA hardware is fractionalized into yield-generating on-chain assets.</p>
-        <ul>
-          <li>Pioneered AI-first engineering across the org: LLM-assisted development, automated pipelines, and AI-native tooling that cut delivery cycles</li>
-          <li>Led smart contract architecture for GPU pool management, ownership fractionalization, and on-chain yield distribution</li>
-          <li>Owned all AWS infrastructure and DevOps: IAM, Lambda, API Gateway, Secrets Manager, Nitro Enclaves, Terraform</li>
-          <li>Drove security hardening across contracts, application, and cloud to production grade; mentored engineers across the stack</li>
-        </ul>
-        <ul class="tags" aria-label="Stack"><li>Solidity</li><li>Arbitrum</li><li>AWS</li><li>Terraform</li><li>TypeScript</li><li>GPU Infrastructure</li></ul>
-      </li>
-      <li class="commit">
-        <p class="meta"><time>2025 – 2026</time></p>
-        <h3>President &amp; Co-Founder <span class="org">Pantheon Compute, Inc. · Casper, WY</span></h3>
-        <p>GPU cloud operator serving AI and machine learning customers nationwide; one of the largest independent consumer GPU clusters in the US.</p>
-        <ul>
-          <li>Deployed approximately $2M in GPU infrastructure: 940+ NVIDIA RTX 4090s plus RTX 5090s</li>
-          <li>Built and staffed a Tier 2 data center: facility operations, power, cooling, and networking</li>
-          <li>Generated $1M+ in revenue within the first operating year</li>
-        </ul>
-        <ul class="tags" aria-label="Stack"><li>GPU Cloud</li><li>Data Center Operations</li><li>Linux</li><li>AI Compute</li></ul>
-      </li>
-      <li class="commit">
-        <p class="meta"><time>2018 – 2026</time></p>
-        <h3>Founder &amp; Managing Principal <span class="org">Taylor Digital Services, LLC</span></h3>
-        <p>Senior engineering consultancy delivering embedded engineering for enterprise, federal, and protocol clients.</p>
-        <ul>
-          <li>Invented the DIG Protocol, a Rust-based Layer 2 decentralized CDN with cryptographically enforced data integrity</li>
-          <li>Lead architect of the Climate Action Data Trust, a blockchain carbon registry adopted by the World Bank</li>
-          <li>Built ADP's myWisely fintech mobile banking app in React Native / TypeScript</li>
-          <li>Backend engineer on the Social Security Administration's Hearings and Appeals Case Processing System, via Leidos</li>
-          <li>Architected the hotel booking workflow for Allegiant Airlines' Sunseeker Resorts with Next.js and GraphQL</li>
-          <li>Built AWS infrastructure with an autoscaling ML job queue for Polae, featured at the 2021 Tribeca Film Festival</li>
-        </ul>
-        <ul class="tags" aria-label="Stack"><li>Rust</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>AWS</li><li>Chia</li></ul>
-      </li>
-      <li class="commit">
-        <p class="meta"><time>2017 – 2019</time></p>
-        <h3>Senior Software Engineer <span class="org">Northrop Grumman · Social Security Administration</span></h3>
-        <p>Core React engineer on the Disability Case Processing System, the national platform for disability case adjudication.</p>
-        <ul>
-          <li>Designed core components of a system now processing 100,000+ disability cases nationwide</li>
-          <li>Internal trainer and subject-matter expert, onboarding developers to React and SSA engineering standards</li>
-          <li>Contributed to a full BDD test suite for components central to federal adjudication workflows</li>
-        </ul>
-        <ul class="tags" aria-label="Stack"><li>React</li><li>Node.js</li><li>Mocha</li><li>Enzyme</li></ul>
-      </li>
-      <li class="commit">
-        <p class="meta"><time>2015 – 2017</time></p>
-        <h3>Software Engineer &amp; Scrum Master <span class="org">Chaos Group</span></h3>
-        <p>Shipped V-Ray for SketchUp and V-Ray for Rhino, commercial rendering plugins used in high-end production worldwide.</p>
-        <ul>
-          <li>Engineered V-Ray for SketchUp end to end, from first build to production release, with teams in Barcelona and Sofia</li>
-          <li>Certified Scrum Coach; designed Agile workflows across multiple engineering teams</li>
-          <li>Built UI architecture bridging web and native desktop with React, Electron, and Chromium Embedded Framework</li>
-        </ul>
-        <ul class="tags" aria-label="Stack"><li>React</li><li>Electron</li><li>CEF</li><li>Node.js</li></ul>
-      </li>
-      <li class="commit">
-        <p class="meta"><time>2014 – 2015</time></p>
-        <h3>Lead Developer <span class="org">Planit Agency</span></h3>
-        <p>Led a development team shipping mobile apps and web products across concurrent client engagements.</p>
-        <ul class="tags" aria-label="Stack"><li>C# / ASP.NET</li><li>PHP</li><li>Cordova</li><li>Node.js</li></ul>
-      </li>
-      <li class="commit">
-        <p class="meta"><time>2012 – 2014</time></p>
-        <h3>Emerging Technologies Developer <span class="org">Ayers Saint Gross</span></h3>
-        <p>R&amp;D at a leading architecture firm. Won Best App in Baltimore 2013 (Baltimore Business Journal).</p>
-        <ul>
-          <li>Invented point cloud processing techniques for 3D structural reconstruction from LIDAR data</li>
-          <li>Represented the product nationally to C-suite executives, driving enterprise adoption</li>
-        </ul>
-        <ul class="tags" aria-label="Stack"><li>Unity3D</li><li>C#</li><li>LIDAR</li><li>Python</li></ul>
-      </li>
-      <li class="commit">
-        <p class="meta"><time>2006 – 2012</time> <span class="deco" aria-hidden="true">(root)</span></p>
-        <h3>Simulation Analyst <span class="org">RTR Technologies · Department of Homeland Security</span></h3>
-        <p>Simulation developer embedded with DHS, modeling US ports of entry and border operations.</p>
-        <ul>
-          <li>Built and optimized SIMPORT, a Unity3D border analysis tool used by DHS</li>
-          <li>Modeled US land ports of entry for discrete-event simulation; collected on-site data at ports nationwide</li>
-          <li>Contributed to validation of the Western Hemisphere Travel Initiative for the US-VISIT office</li>
-        </ul>
-        <ul class="tags" aria-label="Stack"><li>Unity3D</li><li>C#</li><li>ProModel</li><li>Simulation</li></ul>
-      </li>
-    </ol>
+    <p class="more"><a href="engineering.html">cat workflow.md <span class="d">&rarr; exactly how I build, test, and work on a team</span></a></p>
   </div>
 </section>
 
 <section id="projects" aria-labelledby="projects-h">
   <div class="wrap">
-    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> ls -la ~/projects</p>
-    <h2 id="projects-h">Projects</h2>
-    <p class="intro">Research, protocols, and decentralized applications I have designed and built.</p>
-    <ul class="ls">
-      <li>
-        <span class="perm" aria-hidden="true">-rw-r--r--</span>
-        <h3><a href="playbook.pdf">The AI-First Engineering Playbook <span class="target" aria-hidden="true">-&gt; playbook.pdf</span></a></h3>
-        <p>Seven rules for shipping software with AI agents without losing control of it. A 5-minute read.</p>
-      </li>
-      <li>
-        <span class="perm" aria-hidden="true">lrwxrwxrwx</span>
-        <h3><a href="https://noesisproject.ai">Noesis Project <span class="target" aria-hidden="true">-&gt; noesisproject.ai</span></a></h3>
-        <p>An ongoing research effort, published as a journal of its philosophy, system design, architecture, and findings.</p>
-      </li>
-      <li>
-        <span class="perm" aria-hidden="true">lrwxrwxrwx</span>
-        <h3><a href="https://dig.net">DIG Network <span class="target" aria-hidden="true">-&gt; dig.net</span></a></h3>
-        <p>Home of the DIG Protocol, a Rust-based decentralized content delivery network with cryptographically enforced data integrity.</p>
-      </li>
-      <li>
-        <span class="perm" aria-hidden="true">lrwxrwxrwx</span>
-        <h3><a href="https://ghostcoins.app">GhostCoins <span class="target" aria-hidden="true">-&gt; ghostcoins.app</span></a></h3>
-        <p>A private XCH wallet on Chia that hides amounts and who paid whom, using Groth16 zero-knowledge proofs verified on-chain.</p>
-        <p class="stack" aria-label="Stack">Rust (arkworks) · WebAssembly · Rue/CLVM · Next.js</p>
-      </li>
-      <li>
-        <span class="perm" aria-hidden="true">lrwxrwxrwx</span>
-        <h3><a href="https://cxch.app">cMojo <span class="target" aria-hidden="true">-&gt; cxch.app</span></a></h3>
-        <p>A wrapped-XCH token on Chia backed 1:1 by the XCH inside each coin: no reserve, no bridge, no custodian.</p>
-        <p class="stack" aria-label="Stack">Rust → WebAssembly · Rue/CLVM · Next.js · WalletConnect</p>
-      </li>
-      <li>
-        <span class="perm" aria-hidden="true">lrwxrwxrwx</span>
-        <h3><a href="https://xchannuity.app">Xchannuity <span class="target" aria-hidden="true">-&gt; xchannuity.app</span></a></h3>
-        <p>Annuities on Chia that pay out by the second and can be sold or transferred like any other asset.</p>
-        <p class="stack" aria-label="Stack">Rue/CLVM · Rust → WebAssembly · Next.js</p>
-      </li>
-      <li>
-        <span class="perm" aria-hidden="true">lrwxrwxrwx</span>
-        <h3><a href="https://xchtip.app">xchtip <span class="target" aria-hidden="true">-&gt; xchtip.app</span></a></h3>
-        <p>An embeddable tip button for any website: XCH or any Chia token, wallet to wallet, no account needed.</p>
-        <p class="stack" aria-label="Stack">React · Vite · TypeScript · Terraform · AWS</p>
-      </li>
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> ls ~/projects</p>
+    <h2 id="projects-h">Live products I built.</h2>
+    <ul class="strip">
+      <li><a class="strip-i" href="https://noesisproject.ai"><img src="img/projects/noesis.jpg" alt="Noesis Project home page" width="800" height="400" loading="lazy"><span class="nm">Noesis Project</span><span class="what">AI research journal</span></a></li>
+      <li><a class="strip-i" href="https://dig.net"><img src="img/projects/dig.jpg" alt="DIG Network home page" width="800" height="400" loading="lazy"><span class="nm">DIG Network</span><span class="what">Rust decentralized CDN</span></a></li>
+      <li><a class="strip-i" href="https://ghostcoins.app"><img src="img/projects/ghostcoins.jpg" alt="GhostCoins home page" width="800" height="400" loading="lazy"><span class="nm">GhostCoins</span><span class="what">Zero-knowledge wallet</span></a></li>
+      <li><a class="strip-i" href="https://cxch.app"><img src="img/projects/cxch.jpg" alt="cMojo home page" width="800" height="400" loading="lazy"><span class="nm">cMojo</span><span class="what">Wrapped XCH, no custodian</span></a></li>
+      <li><a class="strip-i" href="https://xchannuity.app"><img src="img/projects/xchannuity.jpg" alt="Xchannuity home page" width="800" height="400" loading="lazy"><span class="nm">Xchannuity</span><span class="what">Per-second annuities</span></a></li>
+      <li><a class="strip-i" href="https://xchtip.app"><img src="img/projects/xchtip.jpg" alt="xchtip home page" width="800" height="400" loading="lazy"><span class="nm">xchtip</span><span class="what">Embeddable tip button</span></a></li>
     </ul>
+    <p class="more"><a href="projects.html">ls -la ~/projects <span class="d">&rarr; what each one does and how it is built</span></a></p>
   </div>
 </section>
 
-<section id="stack" aria-labelledby="stack-h">
+<section id="deeper" aria-labelledby="deeper-h">
   <div class="wrap">
-    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> cat stack.toml</p>
-    <h2 id="stack-h">Depth across the whole stack</h2>
-    <div class="toml">
-      <div class="tbl"><h3>AI engineering</h3><ul><li>LLM-assisted development</li><li>Agent pipelines</li><li>AI-first DevOps</li><li>ML infrastructure</li></ul></div>
-      <div class="tbl"><h3>Systems &amp; languages</h3><ul><li>Rust</li><li>TypeScript</li><li>Node.js</li><li>C#</li><li>C++ (N-API)</li><li>Solidity</li></ul></div>
-      <div class="tbl"><h3>Cloud &amp; infrastructure</h3><ul><li>AWS</li><li>Terraform</li><li>Docker</li><li>Lambda</li><li>Nitro Enclaves</li><li>GPU clusters</li></ul></div>
-      <div class="tbl"><h3>Product engineering</h3><ul><li>React</li><li>Next.js</li><li>React Native</li><li>GraphQL</li><li>Electron</li></ul></div>
-      <div class="tbl"><h3>Distributed systems</h3><ul><li>Layer 2 protocols</li><li>Decentralized CDN</li><li>Smart contracts</li><li>Arbitrum</li><li>Chia</li></ul></div>
-      <div class="tbl"><h3>Leadership</h3><ul><li>CTO</li><li>Founder</li><li>Certified Scrum Coach</li><li>Mentoring</li><li>Hiring</li></ul></div>
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> cd deeper</p>
+    <h2 id="deeper-h">Go deeper, if you want to.</h2>
+    <p class="intro">Everything above is the short version. Pick a level.</p>
+    <div class="levels">
+      <a class="lv" href="career.html"><span class="lvl lvl2">level 2</span><b>Career</b><span>Every role, what I shipped, and the stack behind it.</span><span class="go">cd career &rarr;</span></a>
+      <a class="lv" href="projects.html"><span class="lvl lvl2">level 2</span><b>Projects</b><span>Live products, what they do, how they are built.</span><span class="go">cd projects &rarr;</span></a>
+      <a class="lv" href="engineering.html"><span class="lvl lvl3">level 3 &middot; for engineers</span><b>Engineering</b><span>My workflow, testing discipline, code standards, team habits, full stack.</span><span class="go">cd engineering &rarr;</span></a>
     </div>
   </div>
 </section>

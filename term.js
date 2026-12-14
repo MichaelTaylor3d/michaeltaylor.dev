@@ -79,6 +79,7 @@
     return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   };
   var jump = function (id) { return '<span class="d">→</span> <a href="#' + id + '">#' + id + "</a>"; };
+  var page = function (href) { return '<span class="d">→</span> <a href="' + href + '">' + href + "</a>"; };
   var headingOf = function (id) { return esc(text($("#" + id + " h2"))); };
 
   var COMMANDS = {
@@ -96,24 +97,23 @@
       line(jump("approach"));
     } },
     career: { desc: "git log --oneline career", run: function () {
-      $$("#career .commit").forEach(function (c) {
-        var h = $("h3", c), org = $(".org", h);
-        var title = text(h).replace(text(org), "").trim();
-        line('<span class="k">' + esc(text($("time", c))) + "</span>  " + esc(title) + ' <span class="d">@</span> ' + esc(text(org)));
+      $$("#career .oneline li").forEach(function (li) {
+        line('<span class="k">' + esc(text($("time", li))) + "</span>  " + esc(text($(".role", li))) + ' <span class="d">@</span> ' + esc(text($(".org", li))));
       });
-      line(jump("career"));
+      line(page("career.html"));
     } },
     projects: { desc: "ls ~/projects", run: function () {
-      $$("#projects .ls a").forEach(function (a) {
-        var name = text(a).replace(text($(".target", a)), "").trim();
-        line('<a href="' + esc(a.href) + '">' + esc(name) + '</a> <span class="d">-&gt; ' + esc(a.hostname) + "</span>");
+      $$("#projects .strip-i").forEach(function (a) {
+        line('<a href="' + esc(a.href) + '">' + esc(text($(".nm", a))) + '</a> <span class="d">-&gt; ' + esc(a.hostname) + "</span>  " + esc(text($(".what", a))));
       });
+      line(page("projects.html"));
     } },
     stack: { desc: "cat stack.toml", run: function () {
-      $$("#stack .tbl").forEach(function (t) {
-        var items = $$("li", t).map(text).join(", ");
-        line('<span class="k">' + esc(text($("h3", t))) + "</span>  " + esc(items));
-      });
+      line('<span class="d">stack.toml lives on the engineering page.</span>');
+      line(page("engineering.html#stack"));
+    } },
+    engineering: { desc: "how I build, test, and work on a team", run: function () {
+      line(page("engineering.html"));
     } },
     contact: { desc: "how to reach me", run: function () {
       $$("#contact .btn").forEach(function (a) {
@@ -123,6 +123,7 @@
     clear: { desc: "clear the screen", run: function () { log.innerHTML = ""; } }
   };
   var ALIASES = { ls: "projects", expertise: "stack", "?": "help" };
+  var PAGES = { career: "career.html", projects: "projects.html", engineering: "engineering.html", stack: "engineering.html#stack", workflow: "engineering.html" };
 
   var hist = [], hi = 0;
   var exec = function (raw) {
@@ -135,6 +136,7 @@
       var target = (cmd.split(/\s+/)[1] || "").replace(/^[~\/#.]+/, "").toLowerCase();
       target = ALIASES[target] || target;
       if (target && target !== "shell" && $("section#" + target)) { location.hash = target; return; }
+      if (PAGES[target]) { location.href = PAGES[target]; return; }
       return void line("cd: no such section: " + esc(target || "(none)") + '. Try <span class="k">help</span>.', "err");
     }
     name = ALIASES[name] || name;

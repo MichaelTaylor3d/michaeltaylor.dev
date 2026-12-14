@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6DM74X4B15"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6DM74X4B15');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering | How Michael Taylor Builds Software</title>
+<meta name="description" content="How Michael Taylor builds software AI-first: spec first, tests with every feature, tiered verification, code standards, and team habits.">
+<meta name="author" content="Michael Taylor">
+<meta name="theme-color" content="#0b0e10">
+<meta name="color-scheme" content="dark">
+<meta property="profile:first_name" content="Michael">
+<meta property="profile:last_name" content="Taylor">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e10'/%3E%3Cpath d='M7 10l6 6-6 6' fill='none' stroke='%237ee29a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 23h9' stroke='%23e8b65c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Michael Taylor","jobTitle":"Software Engineer & Architect","url":"https://michaeltaylor.dev/","sameAs":["https://www.linkedin.com/in/michaeltaylordev"]}</script>
+<script src="term.js" defer></script>
+<link rel="canonical" href="https://michaeltaylor.dev/engineering.html">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="michaeltaylor.dev">
+<meta property="og:url" content="https://michaeltaylor.dev/engineering.html">
+<meta property="og:title" content="Engineering | How Michael Taylor Builds Software">
+<meta property="og:description" content="How Michael Taylor builds software AI-first: spec first, tests with every feature, tiered verification, code standards, and team habits.">
+<meta property="og:image" content="https://michaeltaylor.dev/og.png">
+<meta property="og:image:secure_url" content="https://michaeltaylor.dev/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Terminal-style banner: Michael Taylor, AI-First Software Engineer &amp; Architect">
+<meta name="author" content="Michael Taylor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Engineering | How Michael Taylor Builds Software">
+<meta name="twitter:description" content="How Michael Taylor builds software AI-first: spec first, tests with every feature, tiered verification, code standards, and team habits.">
+<meta name="twitter:image" content="https://michaeltaylor.dev/og.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="./"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="user">michael</span><span class="at">@</span>taylor<span class="path">:~</span></a>
+    <nav aria-label="Pages">
+      <a href="./">overview</a><a href="career.html">career</a><a href="projects.html">projects</a><a href="engineering.html" aria-current="page">engineering</a><a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="depth">
+  <div class="wrap depth-in">
+    <a class="up" href="./">cd ..<span class="d"> &larr; overview</span></a>
+    <span class="lvl lvl3">level 3 &middot; for engineers</span>
+    <span class="blurb">How I build, test, and work on a team. Technical on purpose.</span>
+  </div>
+</div>
+
+<section id="workflow" class="first" aria-labelledby="workflow-h">
+  <div class="wrap">
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> cat workflow.md</p>
+    <h2 id="workflow-h">Spec first. Test always. Prove it before calling it done.</h2>
+    <p class="intro">AI agents write most of my code now. That makes discipline more important, not less: an agent produces plausible code fast, and plausible is not correct. This is the loop every change goes through.</p>
+    <ol class="steps">
+      <li><h3>Write down what must be true</h3><p>The spec comes before the code. If the code disagrees with the spec, that is a bug, even when the software "works." An agent is only as good as what it is told is true.</p></li>
+      <li><h3>Tests land with the feature</h3><p>Not after. A deterministic check for every mechanical promise, and a judgment-based check (an AI reviewer with a fixed question) for the properties only judgment can see, such as "does this rendered page read correctly."</p></li>
+      <li><h3>Verify in tiers</h3><p>A seconds-fast gate on the touched code before moving on. A broader sweep in the background while I keep building. The full suite before anything is called done. A red result stops new work until it is fixed.</p></li>
+      <li><h3>Nothing grades its own homework</h3><p>What builds a change is never what approves it. Agents implement and triage; architecture, security, spend, and anything irreversible come to me.</p></li>
+      <li><h3>Docs ship in the same change</h3><p>A capability that is written down nowhere does not exist for the next person. Missing docs look exactly like complete docs, so I check them mechanically where I can.</p></li>
+      <li><h3>Decisions get recorded</h3><p>Architecture decision records with the reason attached, so the next engineer, or the next agent, can pick up the work without guessing.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="code" aria-labelledby="code-h">
+  <div class="wrap">
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> cat STANDARDS.md</p>
+    <h2 id="code-h">Code standards I hold myself to.</h2>
+    <div class="grid">
+      <article class="card md"><h3>No buried magic</h3><p>Page sizes, thresholds, endpoints, and naming patterns live in named constants or config, not scattered literals. Decisions should be findable.</p></article>
+      <article class="card md"><h3>Inputs are sacred</h3><p>Processing code never modifies its originals. Outputs are new files. Recovery is always possible.</p></article>
+      <article class="card md"><h3>Fail loud and early</h3><p>Validate at the boundaries. A clear error at the edge beats corrupt data three services later.</p></article>
+      <article class="card md"><h3>Small, honest commits</h3><p>Reviewable diffs with plain messages that say what changed and why. History should read like an account of the work.</p></article>
+      <article class="card md"><h3>Infrastructure as code</h3><p>Terraform from the first deploy. If it cannot be rebuilt from the repo, it is not done.</p></article>
+      <article class="card md"><h3>Secure by default</h3><p>Least-privilege IAM, secrets out of code, and a threat model for anything holding value, from smart contracts to Nitro Enclaves.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="team" aria-labelledby="team-h">
+  <div class="wrap">
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> cat CONTRIBUTING.md</p>
+    <h2 id="team-h">How I work on a team.</h2>
+    <p class="intro">I measure my work by whether the people around me get better. That holds whether I lead the team or sit on it.</p>
+    <ul class="plus">
+      <li><b>Reviews that teach.</b> I explain the why, approve fast when it is right, and never block on taste.</li>
+      <li><b>Pair on the hard parts.</b> I mentor by default. At SSA I trained developers on React and the agency's engineering standards.</li>
+      <li><b>Honest estimates.</b> I say early when something will slip, with what it would take to recover.</li>
+      <li><b>Blameless when things break.</b> Fix the system that allowed it, then write down what we learned.</li>
+      <li><b>Own it through production.</b> What I ship, I stay accountable for: monitoring, fixes, and the runbook.</li>
+      <li><b>Leave it better.</b> Every change leaves the tests, docs, or tooling a little stronger than I found them.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="long" aria-labelledby="long-h">
+  <div class="wrap">
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> open playbook.pdf</p>
+    <h2 id="long-h">The long form.</h2>
+    <p class="intro">Seven rules for shipping software with AI agents without losing control of it.</p>
+    <p class="ctas"><a class="btn primary" href="playbook.pdf">read the playbook (5 min)</a></p>
+  </div>
+</section>
+
+
+<section id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> cat stack.toml</p>
+    <h2 id="stack-h">Depth across the whole stack</h2>
+    <div class="toml">
+      <div class="tbl"><h3>AI engineering</h3><ul><li>LLM-assisted development</li><li>Agent pipelines</li><li>AI-first DevOps</li><li>ML infrastructure</li></ul></div>
+      <div class="tbl"><h3>Systems &amp; languages</h3><ul><li>Rust</li><li>TypeScript</li><li>Node.js</li><li>C#</li><li>C++ (N-API)</li><li>Solidity</li></ul></div>
+      <div class="tbl"><h3>Cloud &amp; infrastructure</h3><ul><li>AWS</li><li>Terraform</li><li>Docker</li><li>Lambda</li><li>Nitro Enclaves</li><li>GPU clusters</li></ul></div>
+      <div class="tbl"><h3>Product engineering</h3><ul><li>React</li><li>Next.js</li><li>React Native</li><li>GraphQL</li><li>Electron</li></ul></div>
+      <div class="tbl"><h3>Distributed systems</h3><ul><li>Layer 2 protocols</li><li>Decentralized CDN</li><li>Smart contracts</li><li>Arbitrum</li><li>Chia</li></ul></div>
+      <div class="tbl"><h3>Leadership</h3><ul><li>CTO</li><li>Founder</li><li>Certified Scrum Coach</li><li>Mentoring</li><li>Hiring</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <p class="cmd" aria-hidden="true"><span class="ps1">~$</span> ./contact.sh</p>
+    <h2 id="contact-h">Have a system that has to work?</h2>
+    <p class="intro">LinkedIn is the fastest way to reach me.</p>
+    <p class="ctas"><a class="btn primary" href="https://www.linkedin.com/in/michaeltaylordev">Connect on LinkedIn</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Michael Taylor</span>
+    <span><a href="https://www.linkedin.com/in/michaeltaylordev">LinkedIn</a> · <a href="https://noesisproject.ai">Noesis Project</a></span>
+    <span class="exit" aria-hidden="true">[process exited with code 0]</span>
+  </div>
+</footer>
+</body>
+</html>
